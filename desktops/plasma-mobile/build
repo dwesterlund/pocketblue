@@ -44,3 +44,10 @@ dnf -y remove \
     google-noto-serif-fonts \
     google-noto-sans-mono-vf-fonts \
     google-noto-serif-vf-fonts
+
+# Work around Qt 6.12 rejecting type annotations on functions with default
+# parameters, which prevents the task switcher effect from loading.
+# Backport of https://invent.kde.org/plasma/plasma-mobile/-/commit/8e8ad172b
+# Remove once plasma-mobile >= 6.8.5 is in Fedora.
+tasklist=/usr/share/kwin/effects/mobiletaskswitcher/contents/ui/TaskList.qml
+sed -i 's/function setTaskOffsetValue(value: int,/function setTaskOffsetValue(value,/' "$tasklist"
