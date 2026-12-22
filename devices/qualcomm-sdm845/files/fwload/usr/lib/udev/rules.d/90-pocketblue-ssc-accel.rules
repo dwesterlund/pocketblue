@@ -1,0 +1,2 @@
+# Expose the SSC accelerometer to iio-sensor-proxy (light and compass are already tagged).
+SUBSYSTEM=="misc", KERNEL=="fastrpc-sdsp*", ENV{IIO_SENSOR_PROXY_TYPE}+="ssc-accel"

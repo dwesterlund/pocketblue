@@ -1,0 +1,3 @@
+# /dev/fastrpc-sdsp appears only after remoteproc boots the SLPI, which is later
+# than multi-user.target's ConditionPathExists check. Start the daemon then.
+SUBSYSTEM=="misc", KERNEL=="fastrpc-sdsp", TAG+="systemd", ENV{SYSTEMD_WANTS}+="hexagonrpcd-sdsp.service"

@@ -31,6 +31,11 @@ systemctl enable \
     qbootctl.service \
     rmtfs.service
 
+# Sensors: Fedora's iio-sensor-proxy is built without libssc, so use the
+# pocketblue COPR build that supports Qualcomm SSC sensors.
+
+dnf -y downgrade --from-repo=copr:copr.fedorainfracloud.org:pocketblue:common iio-sensor-proxy
+
 # droid-juicer
 
 dnf -y install droid-juicer
